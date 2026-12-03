@@ -14,7 +14,8 @@
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    --ink: #c2d8df;
+    --ink: #12566d;
+    --line: #94bfce;  
     --lav: #aa8dab;
     --lav-dim: rgba(170,141,171,0.6);
     --paper: #f4f7fa;
@@ -98,8 +99,8 @@ a:hover { color: var(--lav); }
     border-bottom: 1px solid var(--ink);
     box-sizing: border-box;
   }
-  .fav-grid > .fav-card:nth-child(3n+1) { border-left: 1px solid var(--ink); }
-  .fav-grid > .fav-card:nth-child(-n+3) { border-top: 1px solid var(--ink); }
+  .fav-grid > .fav-card:nth-child(3n+1) { border-left: 1px solid var(--line); }
+  .fav-grid > .fav-card:nth-child(-n+3) { border-top: 1px solid var(--line); }
   .fav-card.has-content { cursor: pointer; }
   .fav-card-media {
     position: absolute;
@@ -191,7 +192,7 @@ a:hover { color: var(--lav); }
   
   body.is-mobile .fav-intro { position: static; width: 100%; margin-bottom: 24px; }
   body.is-mobile .fav-grid { position: static; width: 100%; display: block; }
-  body.is-mobile .fav-card { width: 100%; height: 68vw; max-height: 420px; margin-bottom: 12px; border: 1px solid var(--ink); }
+  body.is-mobile .fav-card { width: 100%; height: 68vw; max-height: 420px; margin-bottom: 12px; border: 1px solid var(--link); }
   body.is-mobile .fav-card .fav-overlay {
   padding: 20px;
   overflow-y: auto;
