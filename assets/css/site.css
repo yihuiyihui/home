@@ -80,7 +80,7 @@ body.is-mobile .feeling-photo { display: none; }
   line-height: 17px;
   color: var(--lav);
   cursor: default;
-  transition: color .15s ease;
+  transition: color .20s ease;
 }
 .nav-feeling:hover { color: var(--lav-dim); }
 .nav-feeling p { margin: 0; }
@@ -90,7 +90,7 @@ body.is-mobile .feeling-photo { display: none; }
   right: var(--feeling-right); top: 60px;
   width: 322px; height: 429px;
   opacity: 0;
-  transform: translateY(1px);
+  transform: translateY(2px);
   transition: opacity .3s ease, transform .3s ease;
   pointer-events: none;
   overflow: hidden;
