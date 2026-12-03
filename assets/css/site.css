@@ -80,7 +80,7 @@ body.is-mobile .feeling-photo { display: none; }
   line-height: 17px;
   color: var(--lav);
   cursor: default;
-  transition: color .35s ease;
+  transition: color .15s ease;
 }
 .nav-feeling:hover { color: var(--lav-dim); }
 .nav-feeling p { margin: 0; }
@@ -90,8 +90,8 @@ body.is-mobile .feeling-photo { display: none; }
   right: var(--feeling-right); top: 60px;
   width: 322px; height: 429px;
   opacity: 0;
-  transform: translateY(6px);
-  transition: opacity .5s ease, transform .5s ease;
+  transform: translateY(1px);
+  transition: opacity .1s ease, transform .1s ease;
   pointer-events: none;
   overflow: hidden;
   z-index: 5;
