@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Collections — Yi Hui's internet home</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --ink: #12566d;
+    --lav: #aa8dab;
+    --lav-dim: rgba(170,141,171,0.6);
+    --paper: #f4f7fa;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #fff;
+    color: #000;
+    font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: var(--ink); text-decoration: none; transition: color 0.3s ease; }
+a:hover { color: var(--lav); }
+
+
+  /* ---------- Scale stage: fixed 1512-wide design, scaled as one
+       unit to fit the screen width (never past its true 1:1 size).
+       Unlike the home page, this page's content is taller than one
+       screen by design, so it scrolls naturally — height is NOT
+       fit-capped here. ---------- */
+  .stage-wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    overflow: hidden;
+  }
+  .canvas {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    margin-left: -756px; /* half of 1512px design width, for centering */
+    width: 1512px;
+    height: 1300px; /* fallback; JS sets the real height per active tab */
+    transform-origin: top center;
+  }
+
+
+
+  /* ---------- Social row: sits as a footer at the true end of the
+       page (About scrolls, unlike Home, so this stays in normal flow
+       instead of floating fixed over content as you scroll). ---------- */
+.social-row {
+  max-width: 1512px;
+  margin: 0 auto;
+  padding: 24px 40px 48px;
+  text-align: right;
+}
+
+  /* "Favourites": a 3-across grid of category cards. Hovering a card
+     dims its image and reveals a list for that category — the
+     mechanism your Figma "Anime" card showed. Only Anime has real
+     content right now, so the rest stay as plain "coming soon"
+     tiles rather than inventing categories that don't exist yet. */
+  .fav-intro {
+    position: absolute;
+    left: 40px; top: 108px;
+    width: 1432px;
+    font-size: 14px;
+    color: #000;
+  }
+  .fav-intro p { margin: 0 0 16px; }
+  .fav-intro p:last-child { margin-bottom: 0; }
+  .fav-intro .fav-quote { font-style: italic; }
+  .fav-grid {
+    position: absolute;
+    left: 0; top: 228px;
+    width: 1512px;
+    display: grid;
+    grid-template-columns: repeat(3, 504px);
+  }
+  .fav-card {
+    position: relative;
+    width: 504px; height: 447px;
+    overflow: hidden;
+    background: var(--paper);
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    box-sizing: border-box;
+  }
+  .fav-grid > .fav-card:nth-child(3n+1) { border-left: 1px solid var(--ink); }
+  .fav-grid > .fav-card:nth-child(-n+3) { border-top: 1px solid var(--ink); }
+  .fav-card.has-content { cursor: pointer; }
+  .fav-card-media {
+    position: absolute;
+    left: 24px; top: 24px; right: 24px; bottom: 64px;
+    overflow: hidden;
+  }
+  .fav-card-media img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: opacity 0.4s ease;
+  }
+  .fav-card .fav-label {
+    position: absolute;
+    left: 0; right: 0; bottom: 24px;
+    text-align: center;
+    font-size: 14px;
+    color: #000;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .fav-card .fav-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #f5e8f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 40px 56px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    box-sizing: border-box;
+  }
+  .fav-card.has-content:hover .fav-card-media img { opacity: 0.15; }
+  .fav-card.has-content:hover .fav-overlay,
+  .fav-card.placeholder.hoverable:hover .fav-overlay { opacity: 1; pointer-events: auto; }
+  .fav-overlay h4 { margin: 0 0 14px; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .fav-overlay ul { list-style: disc; margin: 0; padding-left: 20px; text-align: left; font-size: 13px; line-height: 1.7; color: #000; max-width: 320px; }
+  .fav-overlay .fav-more { margin-top: 14px; font-size: 13px; }
+  .fav-overlay .fav-more a { color: var(--ink); text-decoration: none; transition: color 0.3s ease; }
+  .fav-overlay .fav-more a:hover { color: var(--lav); }
+
+  .fav-card.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+    box-sizing: border-box;
+  }
+  .fav-card.placeholder span {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--lav);
+  }
+  .fav-card.placeholder.hoverable {
+    cursor: pointer;
+    transition: background 0.4s ease;
+  }
+  .fav-card.placeholder.hoverable:hover {
+    background: #f5e8f5;
+  }
+  .fav-card.placeholder.hoverable:hover > span { opacity: 0; }
+  .fav-card.placeholder.hoverable .fav-overlay { background: transparent; }
+
+  /* ---------- Mobile ---------- */
+  body.is-mobile .stage-wrap { overflow: visible; }
+  body.is-mobile .canvas {
+    position: static !important;
+    left: auto !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+    padding: 88px 6% 64px;
+  }
+  
+  body.is-mobile .social-row {
+    max-width: none;
+    width: 100%;
+    text-align: left;
+    padding: 0 6%;
+    margin-top: 40px;
+  }
+
+  
+  body.is-mobile .fav-intro { position: static; width: 100%; margin-bottom: 24px; }
+  body.is-mobile .fav-grid { position: static; width: 100%; display: block; }
+  body.is-mobile .fav-card { width: 100%; height: 68vw; max-height: 420px; margin-bottom: 12px; border: 1px solid var(--ink); }
+  body.is-mobile .fav-card .fav-overlay {
+  padding: 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  justify-content: flex-start;
+}
+body.is-mobile .fav-card.has-content:hover .fav-label,
+body.is-mobile .fav-card.placeholder.hoverable:hover .fav-label {
+  opacity: 0;
+}
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+  <script src="assets/js/nav.js"></script>
+
+  <div class="stage-wrap" id="stageWrap">
+    <div class="canvas" id="canvas">
+    
+
+      <div id="tab-favourites">
+        <div class="fav-intro">
+          <p class="fav-quote">&ldquo;Do I contradict myself? Very well then I contradict myself. I am large, I contain multitudes.&rdquo; &ndash; Walt Whitman</p>
+          <p>I like lists, so here are some lists of my favourites (in no order). Most of them are my influences too, shaping some of my thoughts and values and who I am today.</p>
+        </div>
+        <div class="fav-grid">
+          <div class="fav-card has-content">
+            <div class="fav-card-media"><img src="assets/images/heike.jpeg" alt="Anime list"></div>
+            <div class="fav-label">Anime</div>
+            <div class="fav-overlay">
+              <ul>
+                <li>Hunter x Hunter</li>
+                <li>Heike Monogatari</li>
+                <li>Frieren</li>
+                <li>Dungeon Meshi</li>
+                <li>Mob Psycho 100</li>
+                <li>Made in Abyss</li>
+                <li>Gurren Lagann</li>
+                <li>A place further than the universe</li>
+                <li>D.Gray-man</li>
+                <li>Katanagatari</li>
+              </ul>
+              <p class="fav-more"><a href="https://myanimelist.net/animelist/Castaspell">View my full anime list here.</a></p>
+              <p class="fav-more"><a href="https://metropolisjapan.com/the-heike-story/">(Photo credit here)</a></p>
+            </div>
+          </div>
+          <div class="fav-card has-content">
+            <div class="fav-card-media"><img src="assets/images/desscaras.png" alt="Manga list"></div>
+            <div class="fav-label">Manga</div>
+            <div class="fav-overlay">
+              <ul>
+                <li>Ichi the Witch</li>
+                <li>Frieren</li>
+                <li>Dungeon Meshi</li>
+                <li>Skip to Loafer</li>
+                <li>Dorohedoro</li>
+                <li>Donten ni Warau</li>
+                <li>Kingdom</li>
+                <li>Vagabond</li>
+                <li>Berserk</li>
+              </ul>
+             <p class="fav-more"><a href="https://myanimelist.net/mangalist/Castaspell">View my full manga list here.</a></p>
+              <p class="fav-more">Photo credit: Ichi the Witch, chapter 73</p>
+            </div>
+          </div>
+          <div class="fav-card has-content">
+            <div class="fav-card-media"><img src="assets/images/PerfectDays.jpeg" alt="Film list"></div>
+            <div class="fav-label">Films</div>
+            <div class="fav-overlay">
+              <ul>
+                <li>Princess Mononoke</li>
+                <li>Inception</li>
+                <li>Arrival</li>
+                <li>Perfect Days</li>
+                <li>How to Train Your Dragon trilogy</li>
+                <li>Pacific Rim</li>
+                <li>Everything Everywhere All At Once</li>
+                <li>Mad Max: Fury Road</li>
+                <li>Any movie by Kon Satoshi</li>
+              </ul>
+              <p class="fav-more"><a href="https://letterboxd.com/espionage/">View my full list here.</a></p>
+              <p class="fav-more">Photo credit: Perfect Days</p>
+            </div>
+          </div>
+          <div class="fav-card has-content">
+            <div class="fav-card-media"><img src="assets/images/Fred.png" alt="Live music"></div>
+            <div class="fav-label">Bands/musicians I saw live</div>
+            <div class="fav-overlay">
+              <ul>
+                <li>Fred again</li>
+                <li>Sammy Virji</li>
+                <li>The xx</li>
+                <li>Muse x2</li>
+                <li>Linkin Park</li>
+                <li>Phoenix</li>
+                <li>Crystal Castles</li>
+                <li>Hitsujibungaku</li>
+                <li>Vince Staples</li>
+                <li>M83</li>
+                <li>Hans Zimmer</li>
+                <li>Panic! At the Disco</li>
+              </ul>
+              <p class="fav-more">Fred's my favourite dj/musician I've seen live. Would go again and again and again.</p>
+            </div>
+          </div>
+          <div class="fav-card has-content">
+            <div class="fav-card-media"><img src="assets/images/tardis.jpg" alt="TV series"></div>
+            <div class="fav-label">TV series</div>
+            <div class="fav-overlay">
+              <ul>
+                <li>Doctor Who (9-11)</li>
+                <li>The Good Place</li>
+                <li>Good Omens</li>
+                <li>Parks and Recreation</li>
+                <li>Avatar: The Last Airbender</li>
+                <li>Blossoms of Power</li>
+                <li>Pursuit of Jade</li>
+              </ul>
+              <p class="fav-more"><a href="https://www.doctorwho.tv/news-and-features/what-is-the-tardis">(Photo credit here)</a></p>
+            </div>
+          </div>
+          <div class="fav-card has-content">
+            <div class="fav-card-media"><img src="assets/images/Kissa.jpg" alt="Things I own"></div>
+            <div class="fav-label">Things I own</div>
+            <div class="fav-overlay">
+              <ul>
+                <li>Art books</li>
+                <li>Cameras</li>
+                <li>And more...</li>
+              </ul>
+              <p class="fav-more"><a href="https://yihuiyihui.github.io/favourite-things/">View here</a></p>
+            </div>
+          </div>
+          <div class="fav-card has-content">
+            <div class="fav-card-media"><img src="assets/images/Bookbear.jpg" alt="Bookbear "></div>
+            <div class="fav-label">Writers (Online)</div>
+            <div class="fav-overlay">
+              <ul>
+                <li>Craig Mod</li>
+                <li>Ava - Bookbear Express</li>
+                <li>Henrik Karlsson</li>
+                <li>Maja - Velvet Noise</li>
+                <li>Visakan Veerasamy</li>
+              </ul>
+              <p class="fav-more"><a href="https://www.avabear.xyz/about">(Photo credit here)</a></p>
+            </div>
+          </div>
+          <div class="fav-card has-content">
+            <div class="fav-card-media"><img src="assets/images/sidedoors.png" alt="Bookbear "></div>
+            <div class="fav-label">Essays</div>
+            <div class="fav-overlay">
+              <ul>
+                <li>alive internet theory - Spencer Chang</li>
+                <li>Radical fun - Ava</li>
+                <li>how to enter side doors - maja</li>
+                <li>Flounder Mode - Brie Wolfson</li>
+                <li>Face it: you're a crazy person - Adam Mastroianni</li>
+                <li>Awareness is a User Interface - Michael Ashcroft</li>
+                <li>A rationalist’s guide to manifestation. - Isabel</li>
+                <li>Looking Closely is Everything - Craig Mod</li>
+                <li>the right thing for you will not feel wrong all the time - Ava</li>
+              </ul>
+              <p class="fav-more">I HAVE SO MANY. These are a few.</p>
+              <p class="fav-more"><a href="https://velvetnoise.substack.com/p/how-to-enter-side-doors">(Photo credit here)</a></p>
+            </div>
+          </div>
+          <div class="fav-card placeholder hoverable">
+            <span>More favourites coming soon</span>
+            <div class="fav-label">Places</div>
+            <div class="fav-overlay">
+              <ul>
+                <li>Placeholder spot 1</li>
+                <li>Placeholder spot 2</li>
+                <li>Placeholder spot 3</li>
+              </ul>
+              <p class="fav-more">Placeholder category &ndash; content coming soon.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <script src="assets/js/footer.js"></script>
+
+<script>
+(function () {
+  var stageWrap = document.getElementById('stageWrap');
+  var canvas = document.getElementById('canvas');
+  var navBgFill = document.getElementById('navBgFill');
+  var body = document.body;
+  var DESIGN_W = 1512;
+  var NAV_H = 72;
+  var MOBILE_BREAKPOINT = 720;
+
+  function applyScale() {
+    var vw = window.innerWidth;
+    if (vw <= MOBILE_BREAKPOINT) {
+      body.classList.add('is-mobile');
+      stageWrap.style.height = 'auto';
+      return;
+    }
+    body.classList.remove('is-mobile');
+    var scale = Math.min(vw / DESIGN_W, 1);
+    var h = canvas.offsetHeight;
+    canvas.style.transform = 'scale(' + scale + ')';
+    stageWrap.style.height = (h * scale) + 'px';
+  }
+
+  window.applyScale = applyScale;
+  window.addEventListener('resize', applyScale);
+  applyScale();
+})();
+
+(function () {
+  var feelingTrigger = document.getElementById('feelingTrigger');
+  var feelingPhoto = document.getElementById('feelingPhoto');
+  if (!feelingTrigger || !feelingPhoto) { return; }
+
+  feelingTrigger.addEventListener('mouseenter', function () {
+    feelingPhoto.classList.add('is-visible');
+  });
+  feelingTrigger.addEventListener('mouseleave', function () {
+    feelingPhoto.classList.remove('is-visible');
+  });
+  feelingTrigger.addEventListener('touchstart', function (e) {
+    e.preventDefault();
+    feelingPhoto.classList.toggle('is-visible');
+  }, { passive: false });
+})();
+
+(function () {
+  var canvas = document.getElementById('canvas');
+  function setHeight() {
+    var grid = document.querySelector('.fav-grid');
+    canvas.style.height = (grid.offsetTop + grid.offsetHeight + 100) + 'px';
+    if (window.applyScale) { window.applyScale(); }
+  }
+  window.addEventListener('load', setHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(setHeight); }
+  setHeight();
+})();
+
+</script>
+</body>
+</html>
