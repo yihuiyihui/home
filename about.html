@@ -63,6 +63,7 @@ a:hover { color: var(--lav); }
 .social-row {
   max-width: 1512px;
   margin: 0 auto;
+  margin: 24px auto 0; 
   padding: 24px 40px 48px;
   text-align: right;
 }
@@ -452,20 +453,18 @@ body.is-mobile .now-list .cat-desc { display: block; margin-bottom: 24px; }
   var buttons = document.querySelectorAll('.sub-nav button');
   var panels = document.querySelectorAll('.tab-panel');
 
-var PAGE_BOTTOM_PADDING = 100; // space under the lowest content
+var PAGE_BOTTOM_PADDING = 120; // space under the lowest content
 var DESIGN_W = 1512;
 
 // Finds the lowest edge of the active tab's content (in design pixels)
 // and sizes the canvas to fit it, so every tab grows with its content.
 function measureActivePanel(panel) {
-  var scale = canvas.getBoundingClientRect().width / DESIGN_W || 1;
-  var canvasTop = canvas.getBoundingClientRect().top;
   var bottom = 0;
-  panel.querySelectorAll('.cat-label, .cat-desc, .why-photo, .why-text,').forEach(function (el) {
-    var b = (el.getBoundingClientRect().bottom - canvasTop) / scale;
+  panel.querySelectorAll('.now-list, .past-list, .why-photo, .why-text').forEach(function (el) {
+    var b = el.offsetTop + el.offsetHeight;
     if (b > bottom) { bottom = b; }
   });
-  return Math.ceil(bottom);
+  return bottom;
 }
 
 function setCanvasHeightForTab(btn) {
