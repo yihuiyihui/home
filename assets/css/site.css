@@ -91,7 +91,7 @@ body.is-mobile .feeling-photo { display: none; }
   width: 322px; height: 429px;
   opacity: 0;
   transform: translateY(1px);
-  transition: opacity .1s ease, transform .1s ease;
+  transition: opacity .3s ease, transform .3s ease;
   pointer-events: none;
   overflow: hidden;
   z-index: 5;
