@@ -1,0 +1,38 @@
+# Site settings for Jekyll (GitHub Pages builds this automatically).
+
+title: "Yi Hui's internet home"
+description: "Yi Hui's personal website and blog."
+
+# Where the site lives.
+# Right now: https://yihuiyihui.github.io/home/
+# When yihuichan.com points here, change these two lines to:
+#   url: "https://yihuichan.com"
+#   baseurl: ""
+url: "https://yihuiyihui.github.io"
+baseurl: "/home"
+
+# Blog posts live at /post-name/ — the same addresses they had on Ghost,
+# so old links keep working after the domain switch.
+permalink: /:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+plugins:
+  - jekyll-feed   # RSS feed at /feed.xml
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - HOW-TO-POST.md

@@ -1,0 +1,29 @@
+---
+layout: blog
+---
+<div class="post-layout">
+  <article class="post">
+    <header class="post-header">
+      <time class="post-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time>
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.subtitle %}<p class="post-excerpt">{{ page.subtitle }}</p>{% endif %}
+    </header>
+
+    {% if page.image %}
+    <figure class="post-feature">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}">
+      {% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+
+    {% comment %} Make /assets/... picture paths work while the site still lives under /home/ {% endcomment %}
+    {% assign img_prefix = 'src="' | append: site.baseurl | append: '/assets/' %}
+    <div class="post-body" id="postBody">
+{{ content | replace: 'src="/assets/', img_prefix }}
+    </div>
+  </article>
+
+  <aside class="post-toc" aria-label="On this page">
+    <nav id="postToc"></nav>
+  </aside>
+</div>

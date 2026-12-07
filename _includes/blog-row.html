@@ -1,0 +1,6 @@
+{% assign p = include.post %}
+<a class="blog-row" href="{{ p.url | relative_url }}"{% if p.image %} data-image="{{ p.image | relative_url }}"{% endif %} data-title="{{ p.title | escape }}">
+  <span class="blog-row-title">{{ p.title }}</span>
+  <span class="blog-row-dots" aria-hidden="true"></span>
+  <time class="blog-row-date" datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: '%-d %b' }}</time>
+</a>

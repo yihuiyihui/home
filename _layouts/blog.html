@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+{% if page.subtitle %}<meta name="description" content="{{ page.subtitle | strip_html | strip }}">{% endif %}
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+</head>
+<body data-nav="navWriting">
+
+  <script src="{{ '/assets/js/nav.js' | relative_url }}"></script>
+
+  <main class="blog-page">
+{{ content }}
+  </main>
+
+  <script src="{{ '/assets/js/footer.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/blog.js' | relative_url }}"></script>
+</body>
+</html>
