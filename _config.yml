@@ -15,6 +15,9 @@ baseurl: "/home"
 # so old links keep working after the domain switch.
 permalink: /:title/
 
+# Post dates are shown in Malaysia time.
+timezone: Asia/Kuala_Lumpur
+
 markdown: kramdown
 kramdown:
   input: GFM

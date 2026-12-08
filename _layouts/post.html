@@ -18,8 +18,9 @@ layout: blog
 
     {% comment %} Make /assets/... picture paths work while the site still lives under /home/ {% endcomment %}
     {% assign img_prefix = 'src="' | append: site.baseurl | append: '/assets/' %}
+    {% assign link_prefix = 'href="' | append: site.baseurl | append: '/' %}
     <div class="post-body" id="postBody">
-{{ content | replace: 'src="/assets/', img_prefix }}
+{{ content | replace: 'src="/assets/', img_prefix | replace: 'href="/', link_prefix }}
     </div>
   </article>
 
