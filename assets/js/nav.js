@@ -22,7 +22,7 @@ document.write(
     '</div>' +
   '</nav>' +
   '<div class="feeling-photo" id="feelingPhoto">' +
-    '<img src="' + SITE_BASE + 'assets/images/IMG_9708.png" alt="Beach, Okinawa">' +
+    '<img src="' + SITE_BASE + 'assets/images/IMG_9708.jpg" alt="Beach, Okinawa">' +
   '</div>'
 );
 

@@ -31,9 +31,16 @@
     var shownSrc = previewImg.getAttribute('src');
     var swapTimer = null;
 
-    // Preload preview pictures so hovering feels instant.
-    rows.forEach(function (row) {
-      if (row.dataset.image) { new Image().src = row.dataset.image; }
+    // Preload preview pictures so hovering feels instant — but only after
+    // the page has finished loading, so the list itself appears quickly.
+    // Skipped on phones, where the preview isn't shown.
+    window.addEventListener('load', function () {
+      if (body.classList.contains('is-mobile')) { return; }
+      setTimeout(function () {
+        rows.forEach(function (row) {
+          if (row.dataset.image) { new Image().src = row.dataset.image; }
+        });
+      }, 300);
     });
 
     function show(row) {
