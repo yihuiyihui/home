@@ -202,8 +202,8 @@ body {
 .post-body li > ul,
 .post-body li > ol {
   margin-top: 5px;      /* gap between a point and its first sub-point */
-  margin-bottom: 5px;   /* gap after the last sub-point */
-  padding-left: 2.0em;   /* how far sub-points are pushed to the right */
+  margin-bottom: 10px;   /* gap after the last sub-point */
+  padding-left: 2.2em;   /* how far sub-points are pushed to the right */
 }
 
 .post-body blockquote {
